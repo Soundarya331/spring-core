@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+                        http://www.springframework.org/schema/beans/spring-beans.xsd
+                        http://www.springframework.org/schema/context
+                        http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<context:annotation-config/>
+
+	<!-- <bean id="person" class="com.training.spring.Person" scope="prototype" 
+		autowire="byName"> -->
+
+	<bean id="person" class="com.training.spring.Person"
+		scope="prototype">
+
+		<property name="firstName" value="John"></property><!--internally uses 
+			setter Setter injection -->
+		<constructor-arg index="0" value="Soundarya" />
+		<constructor-arg index="1" value="P" />
+		<constructor-arg index="2" value="25" />
+
+		<!-- property name="car" ref="carId"></property -->
+	</bean>
+
+	<bean id="carId" class="com.training.spring.Car">
+		<property name="make" value="Hyundai"></property>
+		<constructor-arg index="0" value="Toyata" />
+		<constructor-arg index="1" value="XUV700" />
+		<constructor-arg index="2" value="2025" />
+	</bean>
+
+</beans>
